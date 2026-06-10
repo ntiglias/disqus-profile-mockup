@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nick Tiglias · Profile · Disqus — Layout Redesign Mockup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      :root {
+        --disqus-blue: #2e9fff;
+        --disqus-blue-dark: #228ee6;
+        --disqus-bg: #ebeef2;
+        --disqus-surface: #ffffff;
+        --disqus-text: #313131;
+        --disqus-muted: #777777;
+        --disqus-border: #dce0e6;
+        --disqus-radius: 8px;
+        --sidebar-width: 220px;
+        --rail-width: 300px;
+        --font: "Source Sans 3", "Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        --nav-height: 56px;
+        --banner-block-height: 106px;
+        --avatar-size: 128px;
+        --avatar-border: 5px;
+        /* Half of avatar outer diameter — centers circle on blue/gray break */
+        --avatar-half: calc(var(--avatar-size) / 2 + var(--avatar-border));
+        /* Offset center + main/right columns so tabs top aligns with blue break */
+        --content-offset: var(--avatar-half);
+      }
+
+      body {
+        font-family: var(--font);
+        background: var(--disqus-bg);
+        color: var(--disqus-text);
+        min-height: 100vh;
+      }
+
+      a { color: inherit; text-decoration: none; }
+      button { font: inherit; cursor: pointer; border: none; background: none; }
+
+      /* ── Top nav + profile banner (original Disqus profile header) ── */
+      .profile-header-zone {
+        background: linear-gradient(180deg, #5eb8ff 0%, #2e9fff 50%, #2894eb 100%);
+      }
+      .top-nav {
+        background: transparent;
+      }
+      .top-nav-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 20px;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+      .disqus-logo {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #fff;
+        flex-shrink: 0;
+      }
+      .top-nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        flex: 1;
+      }
+      .top-nav-links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 14px;
+        font-weight: 600;
+        color: rgba(255,255,255,0.92);
+        padding: 4px 0;
+      }
+      .top-nav-links a:hover { color: #fff; }
+      .top-nav-links svg { width: 16px; height: 16px; flex-shrink: 0; }
+      .forum-icon {
+        display: inline-grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2px;
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+      .forum-icon span { border-radius: 1px; }
+      .forum-icon span:nth-child(1) { background: #ff6b6b; }
+      .forum-icon span:nth-child(2) { background: #ffd93d; }
+      .forum-icon span:nth-child(3) { background: #6bcb77; }
+      .forum-icon span:nth-child(4) { background: #4d96ff; }
+      .top-nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-left: auto;
+      }
+      .nav-avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 2px solid rgba(255,255,255,0.6);
+        background: #c8cdd4;
+      }
+      .nav-settings {
+        width: 32px;
+        height: 32px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255,255,255,0.92);
+        border-radius: 4px;
+      }
+      .nav-settings:hover { background: rgba(255,255,255,0.15); color: #fff; }
+
+      /* Blue profile banner — ad only; left spacer aligns with sidebar column */
+      .profile-banner {
+        padding: 0 20px 0;
+        height: var(--banner-block-height);
+      }
+      .profile-banner-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .banner-sidebar-spacer {
+        width: var(--sidebar-width);
+        flex-shrink: 0;
+        display: none;
+      }
+      @media (min-width: 1100px) {
+        .banner-sidebar-spacer { display: block; }
+      }
+      .banner-ad-wrap {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .banner-ad {
+        position: relative;
+        width: 100%;
+        max-width: 728px;
+        height: 90px;
+        border-radius: 4px;
+        overflow: hidden;
+        display: flex;
+        background: linear-gradient(90deg, #1a0a2e 0%, #2d1b4e 35%, #1a0828 70%, #0d0618 100%);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+      }
+      .banner-ad-badge {
+        position: absolute;
+        top: 6px;
+        right: 8px;
+        z-index: 2;
+        font-size: 10px;
+        font-weight: 700;
+        color: #fff;
+        background: #e8912d;
+        padding: 2px 7px;
+        border-radius: 3px;
+      }
+      .banner-ad-logo {
+        width: 110px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #2a1545, #1a0a2e);
+        border-right: 1px solid rgba(255,255,255,0.08);
+      }
+      .banner-ad-logo-mark {
+        font-family: Georgia, serif;
+        font-size: 42px;
+        font-weight: 700;
+        color: #c9a227;
+        line-height: 1;
+        text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+      }
+      .banner-ad-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 10px 16px;
+        min-width: 0;
+      }
+      .banner-ad-title {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: #e8dcc8;
+        line-height: 1.3;
+        text-transform: uppercase;
+      }
+      .banner-ad-dates {
+        font-size: 13px;
+        font-weight: 600;
+        color: #fff;
+        margin-top: 4px;
+      }
+      .banner-ad-cta {
+        display: inline-block;
+        margin-top: 6px;
+        background: #f5c518;
+        color: #1a1a1a;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        padding: 4px 12px;
+        border-radius: 3px;
+        align-self: flex-start;
+      }
+      .banner-ad-art {
+        width: 180px;
+        flex-shrink: 0;
+        background:
+          linear-gradient(135deg, rgba(80,40,120,0.6), rgba(20,10,40,0.9)),
+          radial-gradient(ellipse at 70% 50%, rgba(120,80,160,0.4), transparent 70%);
+        border-left: 1px solid rgba(255,255,255,0.06);
+      }
+
+      /* Profile tabs — live layout: right of sidebar, above feed */
+      .profile-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        background: var(--disqus-surface);
+        border: 1px solid var(--disqus-border);
+        border-bottom: none;
+        border-radius: var(--disqus-radius) var(--disqus-radius) 0 0;
+      }
+      .profile-tab {
+        padding: 14px 18px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--disqus-muted);
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+        white-space: nowrap;
+      }
+      .profile-tab:hover { color: var(--disqus-text); }
+      .profile-tab.active {
+        color: var(--disqus-blue);
+        border-bottom-color: var(--disqus-blue);
+      }
+      .profile-tab .count { font-weight: 700; margin-left: 3px; }
+
+      /* ── Layout ── */
+      .page-shell {
+        max-width: 1280px;
+        margin: calc(-1 * var(--avatar-half)) auto 0;
+        padding: 0 20px 20px;
+        position: relative;
+        z-index: 5;
+      }
+      .layout-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+      }
+      @media (min-width: 1100px) {
+        .layout-grid {
+          grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--rail-width);
+        }
+      }
+
+      .sidebar { min-width: 0; }
+      .sidebar-sticky {
+        position: sticky;
+        top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .rail { display: none; }
+      @media (min-width: 1100px) { .rail { display: block; } }
+      .rail-sticky {
+        position: sticky;
+        top: 16px;
+      }
+
+      /* ── Unified profile module: avatar + name/stats box ── */
+      .profile-module {
+        text-align: center;
+      }
+      .profile-module-avatar {
+        width: var(--avatar-size);
+        height: var(--avatar-size);
+        margin: 0 auto;
+        border-radius: 50%;
+        background: #d8dce2;
+        border: var(--avatar-border) solid #fff;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        z-index: 2;
+      }
+      .profile-module-avatar-inner {
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        background: #b8bec6;
+      }
+      .profile-module-body {
+        background: var(--disqus-surface);
+        border: 1px solid var(--disqus-border);
+        border-radius: var(--disqus-radius);
+        box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+        padding: 12px;
+        margin-top: -32px;
+        padding-top: 40px;
+        position: relative;
+        z-index: 1;
+      }
+      .profile-identity-name {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--disqus-text);
+        line-height: 1.2;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .profile-identity-handle {
+        font-size: 12px;
+        color: var(--disqus-muted);
+        line-height: 1.2;
+        margin-top: 2px;
+        margin-bottom: 2px;
+      }
+      /* Compact stat chips — 2×2 grid */
+      .profile-stats-compact {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        margin-top: 10px;
+      }
+      .profile-stat-chip {
+        background: #f4f6f8;
+        border: 1px solid #e8ebef;
+        border-radius: 6px;
+        padding: 5px 8px;
+        text-align: center;
+      }
+      .profile-stat-chip strong {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--disqus-text);
+        line-height: 1.2;
+      }
+      .profile-stat-chip span {
+        display: block;
+        font-size: 10px;
+        color: var(--disqus-muted);
+        line-height: 1.2;
+        margin-top: 1px;
+      }
+      .profile-stat-chip:hover {
+        background: #eef1f4;
+        border-color: var(--disqus-border);
+      }
+      /* Tiny Edit Profile button */
+      .btn-edit-profile {
+        display: block;
+        width: 100%;
+        margin-top: 10px;
+        padding: 4px 10px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--disqus-blue);
+        background: transparent;
+        border: 1px solid var(--disqus-blue);
+        border-radius: 4px;
+        text-align: center;
+        line-height: 1.4;
+      }
+      .btn-edit-profile:hover {
+        background: rgba(46, 159, 255, 0.08);
+      }
+
+      /* Mobile: profile above content */
+      .profile-mobile { margin-bottom: 16px; margin-top: 12px; }
+      @media (min-width: 1100px) {
+        .profile-mobile { display: none; }
+      }
+      @media (max-width: 1099px) {
+        .sidebar { display: none; }
+      }
+
+      /* ── Amazon ad rail ── */
+      .ad-slot {
+        width: 100%;
+        border-radius: var(--disqus-radius);
+        overflow: hidden;
+        border: 1px solid var(--disqus-border);
+        box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+      }
+      .ad-slot.vertical { height: 600px; }
+      .ad-slot.sidebar-ad { height: 520px; }
+      .ad-sponsored {
+        font-size: 10px;
+        color: var(--disqus-muted);
+        padding: 6px 10px 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        background: var(--disqus-bg);
+      }
+      .ad-amazon {
+        height: calc(100% - 28px);
+        background: #131921;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        padding: 24px 16px;
+        text-align: center;
+      }
+      .ad-amazon-logo {
+        font-size: 28px;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: -0.02em;
+      }
+      .ad-amazon-logo span { color: #ff9900; }
+      .ad-amazon-tag {
+        color: #ccc;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .ad-amazon-btn {
+        background: #ff9900;
+        color: #111;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 8px 20px;
+        border-radius: 4px;
+      }
+      .ad-lowes {
+        height: calc(100% - 28px);
+        background: #004990;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 20px 12px;
+        text-align: center;
+      }
+      .ad-lowes-logo {
+        font-size: 26px;
+        font-weight: 900;
+        color: #fff;
+        letter-spacing: 0.02em;
+      }
+      .ad-lowes-tag {
+        color: rgba(255,255,255,0.85);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      .ad-lowes-btn {
+        background: #fff;
+        color: #004990;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 7px 16px;
+        border-radius: 4px;
+      }
+
+      .main-column {
+        min-width: 0;
+        align-self: start;
+      }
+      @media (min-width: 1100px) {
+        .main-column,
+        .rail-ad-offset {
+          margin-top: var(--content-offset);
+        }
+      }
+
+      .feed-panel {
+        background: var(--disqus-bg);
+        border: 1px solid var(--disqus-border);
+        border-top: none;
+        border-radius: 0 0 var(--disqus-radius) var(--disqus-radius);
+      }
+      .comment-list {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      /* Profile page comment cards */
+      .profile-comment {
+        background: var(--disqus-surface);
+        border: 1px solid var(--disqus-border);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .profile-comment-context {
+        padding: 10px 14px;
+        font-size: 12px;
+        color: var(--disqus-muted);
+        border-bottom: 1px solid #eef0f3;
+      }
+      .profile-comment-context a {
+        color: var(--disqus-blue);
+        font-weight: 600;
+      }
+      .profile-comment-body {
+        padding: 12px 14px;
+      }
+      .profile-comment-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--disqus-text);
+        margin-bottom: 10px;
+        line-height: 1.3;
+      }
+      .profile-comment-title a:hover { color: var(--disqus-blue); }
+      .profile-comment-row {
+        display: flex;
+        gap: 10px;
+      }
+      .profile-comment-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #dde2e8;
+        flex-shrink: 0;
+        border: 1px solid var(--disqus-border);
+      }
+      .profile-comment-content { min-width: 0; flex: 1; }
+      .profile-comment-meta {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 4px;
+        font-size: 13px;
+      }
+      .profile-comment-meta a {
+        color: var(--disqus-blue);
+        font-weight: 700;
+      }
+      .profile-comment-meta time {
+        color: #999;
+        font-size: 12px;
+      }
+      .profile-comment-text {
+        font-size: 14px;
+        line-height: 1.5;
+        color: #444;
+      }
+      .profile-comment-footer {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 8px 14px 10px;
+        border-top: 1px solid #eef0f3;
+        font-size: 12px;
+        color: var(--disqus-muted);
+      }
+      .profile-vote {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #999;
+      }
+      .profile-vote button {
+        color: #bbb;
+        font-size: 14px;
+        line-height: 1;
+        padding: 2px;
+      }
+      .profile-vote button:hover { color: var(--disqus-blue); }
+      .profile-comment-footer a {
+        color: var(--disqus-blue);
+        font-weight: 600;
+      }
+      .profile-comment-footer .spacer { flex: 1; }
+
+      /* ── Sidebar moderation panel (live Disqus styling) ── */
+      .sidebar-panel {
+        background: var(--disqus-surface);
+        border: 1px solid var(--disqus-border);
+        border-radius: var(--disqus-radius);
+        padding: 14px 14px 12px;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+      }
+      .sidebar-panel + .sidebar-panel {
+        margin-top: 0;
+      }
+      .sidebar-panel-title {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--disqus-muted);
+        margin-bottom: 10px;
+      }
+      .sidebar-nav {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .sidebar-nav li + li { margin-top: 8px; }
+      .sidebar-nav a {
+        font-size: 13px;
+        line-height: 1.4;
+        color: #656565;
+      }
+      .sidebar-nav a:hover { color: var(--disqus-blue); }
+      .mod-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 4px;
+      }
+      .mod-stat {
+        text-align: center;
+        padding: 8px 4px;
+        background: #f7f8fa;
+        border: 1px solid #eef0f3;
+        border-radius: 4px;
+      }
+      .mod-stat strong {
+        display: block;
+        font-size: 18px;
+        font-weight: 600;
+        color: #444;
+        line-height: 1.2;
+      }
+      .mod-stat span {
+        display: block;
+        margin-top: 4px;
+        font-size: 11px;
+        color: var(--disqus-muted);
+        line-height: 1.2;
+      }
+      .sidebar-community-links {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .sidebar-community-links li + li { margin-top: 8px; }
+      .sidebar-community-links a {
+        display: block;
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--disqus-blue);
+        word-break: break-all;
+      }
+      .sidebar-community-links a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+
+    <div class="profile-header-zone">
+      <header class="top-nav">
+        <div class="top-nav-inner">
+          <a href="#" class="disqus-logo">DISQUS</a>
+          <nav class="top-nav-links" aria-label="Primary">
+            <a href="#">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V9.5z"/></svg>
+              Home
+            </a>
+            <a href="#">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8z"/></svg>
+              Notifications
+            </a>
+            <a href="#">
+              <span class="forum-icon" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              Community Forum
+            </a>
+          </nav>
+          <div class="top-nav-actions">
+            <a href="#" class="nav-avatar" aria-label="Profile"></a>
+            <button class="nav-settings" type="button" aria-label="Settings">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 8 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 8a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 8 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 8a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="profile-banner">
+        <div class="profile-banner-inner">
+          <div class="banner-sidebar-spacer" aria-hidden="true"></div>
+          <div class="banner-ad-wrap">
+            <div class="banner-ad" role="img" aria-label="Harry Potter and the Order of the Phoenix in Concert advertisement">
+              <span class="banner-ad-badge">Average</span>
+              <div class="banner-ad-logo">
+                <span class="banner-ad-logo-mark">H</span>
+              </div>
+              <div class="banner-ad-body">
+                <div class="banner-ad-title">Harry Potter and the Order of the Phoenix™ in Concert</div>
+                <div class="banner-ad-dates">June 26 &amp; 27</div>
+                <span class="banner-ad-cta">GET TICKETS</span>
+              </div>
+              <div class="banner-ad-art" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-shell">
+
+      <!-- Mobile profile -->
+      <div class="profile-mobile">
+        <div class="profile-module">
+          <div class="profile-module-avatar" aria-hidden="true">
+            <div class="profile-module-avatar-inner"></div>
+          </div>
+          <div class="profile-module-body">
+            <div class="profile-identity-name">Nick Tiglias</div>
+            <div class="profile-identity-handle">@nicktiglias</div>
+            <div class="profile-stats-compact">
+              <a href="#" class="profile-stat-chip"><strong>6</strong><span>Comments</span></a>
+              <a href="#" class="profile-stat-chip"><strong>8</strong><span>Upvotes</span></a>
+              <a href="#" class="profile-stat-chip"><strong>0</strong><span>Followers</span></a>
+              <a href="#" class="profile-stat-chip"><strong>0</strong><span>Following</span></a>
+            </div>
+            <a href="#" class="btn-edit-profile">Edit Profile</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="layout-grid">
+
+        <!-- Left: avatar + name/stats unified -->
+        <aside class="sidebar" aria-label="Profile sidebar">
+          <div class="sidebar-sticky">
+            <div class="profile-module">
+              <div class="profile-module-avatar" aria-hidden="true">
+                <div class="profile-module-avatar-inner"></div>
+              </div>
+              <div class="profile-module-body">
+                <div class="profile-identity-name">Nick Tiglias</div>
+                <div class="profile-identity-handle">@nicktiglias</div>
+                <div class="profile-stats-compact">
+                  <a href="#" class="profile-stat-chip"><strong>6</strong><span>Comments</span></a>
+                  <a href="#" class="profile-stat-chip"><strong>8</strong><span>Upvotes</span></a>
+                  <a href="#" class="profile-stat-chip"><strong>0</strong><span>Followers</span></a>
+                  <a href="#" class="profile-stat-chip"><strong>0</strong><span>Following</span></a>
+                </div>
+                <a href="#" class="btn-edit-profile">Edit Profile</a>
+              </div>
+            </div>
+            <div class="ad-slot vertical sidebar-ad" role="img" aria-label="Lowe's advertisement placeholder">
+              <div class="ad-sponsored">Sponsored</div>
+              <div class="ad-lowes">
+                <div class="ad-lowes-logo">LOWE'S</div>
+                <p class="ad-lowes-tag">Do it right for less.<br />Spring savings on patio &amp; garden.</p>
+                <span class="ad-lowes-btn">Shop Deals</span>
+              </div>
+            </div>
+
+            <div class="sidebar-panel">
+              <h2 class="sidebar-panel-title">Moderation Links</h2>
+              <ul class="sidebar-nav">
+                <li><a href="#">View User in Mod Panel</a></li>
+                <li><a href="#">Lookup User in Admin Panel</a></li>
+                <li><a href="#">Add to Global Blacklist</a></li>
+                <li><a href="#">View Global Blacklist</a></li>
+              </ul>
+            </div>
+
+            <div class="sidebar-panel">
+              <h2 class="sidebar-panel-title">Comment Moderation</h2>
+              <div class="mod-stats">
+                <div class="mod-stat"><strong>6</strong><span>Approved</span></div>
+                <div class="mod-stat"><strong>0</strong><span>Spam</span></div>
+                <div class="mod-stat"><strong>0</strong><span>Flagged</span></div>
+              </div>
+            </div>
+
+            <div class="sidebar-panel">
+              <h2 class="sidebar-panel-title">Frequented Communities</h2>
+              <ul class="sidebar-community-links">
+                <li><a href="https://www.tumblr.com/blog/nickstestblog">https://www.tumblr.com/blog/nickstestblog</a></li>
+                <li><a href="https://www.tumblr.com/blog/nickstestblog">https://www.tumblr.com/blog/nickstestblog</a></li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Center: tabs + comments (tabs shifted right like live) -->
+        <main class="main-column" aria-label="Profile content">
+          <nav class="profile-tabs" aria-label="Profile sections">
+            <a href="#" class="profile-tab active">Comments<span class="count">6</span></a>
+            <a href="#" class="profile-tab">Badges</a>
+            <a href="#" class="profile-tab">Explore</a>
+            <a href="#" class="profile-tab">Favorites</a>
+            <a href="#" class="profile-tab">About</a>
+          </nav>
+
+          <div class="feed-panel">
+            <div class="comment-list">
+
+              <article class="profile-comment">
+                <div class="profile-comment-context">
+                  Discussion on <a href="#">mcbolt2020</a> · <a href="#">83 comments</a>
+                </div>
+                <div class="profile-comment-body">
+                  <h2 class="profile-comment-title"><a href="#">Dark Theme</a></h2>
+                  <div class="profile-comment-row">
+                    <div class="profile-comment-avatar" aria-hidden="true"></div>
+                    <div class="profile-comment-content">
+                      <div class="profile-comment-meta">
+                        <a href="#">Nick Tiglias</a>
+                        <time>2 years ago</time>
+                      </div>
+                      <p class="profile-comment-text">Test</p>
+                    </div>
+                  </div>
+                </div>
+                <footer class="profile-comment-footer">
+                  <span class="profile-vote"><button type="button" aria-label="Upvote">▲</button><span>1</span><button type="button" aria-label="Downvote">▼</button></span>
+                  <span class="spacer"></span>
+                  <a href="#">View in discussion</a>
+                </footer>
+              </article>
+
+              <article class="profile-comment">
+                <div class="profile-comment-context">
+                  Discussion on <a href="#">nickstestblog</a> · <a href="#">15 comments</a>
+                </div>
+                <div class="profile-comment-body">
+                  <h2 class="profile-comment-title"><a href="#">Untitled — Share a Picture of Your …</a></h2>
+                  <div class="profile-comment-row">
+                    <div class="profile-comment-avatar" aria-hidden="true"></div>
+                    <div class="profile-comment-content">
+                      <div class="profile-comment-meta">
+                        <a href="#">Nick Tiglias</a>
+                        <time>3 years ago</time>
+                      </div>
+                      <p class="profile-comment-text">This is awesome</p>
+                    </div>
+                  </div>
+                </div>
+                <footer class="profile-comment-footer">
+                  <span class="profile-vote"><button type="button" aria-label="Upvote">▲</button><span>0</span><button type="button" aria-label="Downvote">▼</button></span>
+                  <span class="spacer"></span>
+                  <a href="#">View in discussion</a>
+                </footer>
+              </article>
+
+              <article class="profile-comment">
+                <div class="profile-comment-context">
+                  Discussion on <a href="#">nickstestblog</a> · <a href="#">15 comments</a>
+                </div>
+                <div class="profile-comment-body">
+                  <h2 class="profile-comment-title"><a href="#">Untitled — Share a Picture of Your …</a></h2>
+                  <div class="profile-comment-row">
+                    <div class="profile-comment-avatar" aria-hidden="true"></div>
+                    <div class="profile-comment-content">
+                      <div class="profile-comment-meta">
+                        <a href="#">Nick Tiglias</a>
+                        <time>3 years ago</time>
+                      </div>
+                      <p class="profile-comment-text">I said no prizes but the capy may win</p>
+                    </div>
+                  </div>
+                </div>
+                <footer class="profile-comment-footer">
+                  <span class="profile-vote"><button type="button" aria-label="Upvote">▲</button><span>1</span><button type="button" aria-label="Downvote">▼</button></span>
+                  <span class="spacer"></span>
+                  <a href="#">View in discussion</a>
+                </footer>
+              </article>
+
+              <article class="profile-comment">
+                <div class="profile-comment-context">
+                  Discussion on <a href="#">nickstestblog</a> · <a href="#">15 comments</a>
+                </div>
+                <div class="profile-comment-body">
+                  <h2 class="profile-comment-title"><a href="#">Untitled — Share a Picture of Your …</a></h2>
+                  <div class="profile-comment-row">
+                    <div class="profile-comment-avatar" aria-hidden="true"></div>
+                    <div class="profile-comment-content">
+                      <div class="profile-comment-meta">
+                        <a href="#">Nick Tiglias</a>
+                        <time>3 years ago</time>
+                      </div>
+                      <p class="profile-comment-text">Impressive action shot!</p>
+                    </div>
+                  </div>
+                </div>
+                <footer class="profile-comment-footer">
+                  <span class="profile-vote"><button type="button" aria-label="Upvote">▲</button><span>0</span><button type="button" aria-label="Downvote">▼</button></span>
+                  <span class="spacer"></span>
+                  <a href="#">View in discussion</a>
+                </footer>
+              </article>
+
+              <article class="profile-comment">
+                <div class="profile-comment-context">
+                  Discussion on <a href="#">nickstestblog</a> · <a href="#">15 comments</a>
+                </div>
+                <div class="profile-comment-body">
+                  <h2 class="profile-comment-title"><a href="#">Untitled — Share a Picture of Your …</a></h2>
+                  <div class="profile-comment-row">
+                    <div class="profile-comment-avatar" aria-hidden="true"></div>
+                    <div class="profile-comment-content">
+                      <div class="profile-comment-meta">
+                        <a href="#">Nick Tiglias</a>
+                        <time>3 years ago</time>
+                      </div>
+                      <p class="profile-comment-text">Kiwi &amp; Jimmy</p>
+                    </div>
+                  </div>
+                </div>
+                <footer class="profile-comment-footer">
+                  <span class="profile-vote"><button type="button" aria-label="Upvote">▲</button><span>6</span><button type="button" aria-label="Downvote">▼</button></span>
+                  <span class="spacer"></span>
+                  <a href="#">View in discussion</a>
+                </footer>
+              </article>
+
+            </div>
+          </div>
+        </main>
+
+        <!-- Right: Amazon ad rail -->
+        <aside class="rail rail-right" aria-label="Advertisement">
+          <div class="rail-sticky">
+            <div class="rail-ad-offset">
+              <div class="ad-slot vertical" role="img" aria-label="Amazon advertisement placeholder">
+                <div class="ad-sponsored">Sponsored</div>
+                <div class="ad-amazon">
+                  <div class="ad-amazon-logo">amazon<span>.com</span></div>
+                  <p class="ad-amazon-tag">Shop deals on home, tools &amp; more.<br />Free delivery on eligible orders.</p>
+                  <span class="ad-amazon-btn">Shop Now</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+
+  </body>
+</html>
